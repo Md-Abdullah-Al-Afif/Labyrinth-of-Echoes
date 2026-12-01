@@ -1,0 +1,6 @@
+{
+  "name": "Labyrinth of Echoes",
+  "description": "A calm, atmospheric 3D exploration and puzzle maze adventure with stylized characters, escalating domain-weighted challenges across 100 non-repeating stages, and synthesized ambient music stations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
