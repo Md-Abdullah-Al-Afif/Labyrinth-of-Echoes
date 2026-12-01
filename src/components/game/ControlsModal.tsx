@@ -86,10 +86,10 @@ export function ControlsModal({
               <Smartphone className="h-4 w-4 shrink-0 text-emerald-400" />
               <div>
                 <p className="text-sm font-semibold text-slate-100">
-                  অন-স্ক্রিন টাচ কন্ট্রোল (Touch Controls)
+                  মোবাইল টাচ স্ক্রলার ও ল্যান্ডস্কেপ মোড
                 </p>
                 <p className="text-xs text-slate-400">
-                  মোবাইল বা টাচ স্ক্রিনে খেলার জন্য ভার্চুয়াল জয়স্টিক ও বাটন।
+                  ডান পাশে চলাচলের স্ক্রলার, বাম পাশে ভিউ অ্যাঙ্গেল স্ক্রলার এবং মোবাইলে খেলা অবস্থায় অটো-ল্যান্ডস্কেপ ভিউ।
                 </p>
               </div>
             </div>

@@ -35,7 +35,7 @@ export function MazeRadar({
           // Draw maze walls & floor
           for (let r = 0; r < maze.rows; r++) {
             for (let c = 0; c < maze.cols; c++) {
-              ctx.fillStyle = maze.grid[r][c] === 1 ? '#293548' : '#141c28';
+              ctx.fillStyle = maze.grid[r][c] === 1 ? '#334155' : '#141c28';
               ctx.fillRect(c * cellPx, r * cellPx, cellPx + 0.5, cellPx + 0.5);
             }
           }
@@ -96,14 +96,14 @@ export function MazeRadar({
   }, [maze, playerPosRef, viewedClueIndices, gateUnlocked]);
 
   return (
-    <div className="pointer-events-none fixed left-3 top-[96px] z-20 hidden rounded-xl border border-slate-700/80 bg-[#121822]/92 p-2.5 shadow-lg sm:left-4 sm:block">
+    <div className="pointer-events-none fixed left-2.5 top-[66px] z-20 rounded-xl border border-slate-700/80 bg-[#121822]/92 p-1.5 shadow-lg sm:left-4 sm:top-[92px] sm:p-2.5">
       <canvas
         ref={canvasRef}
-        width={124}
-        height={124}
-        className="block rounded-md border border-slate-800"
+        width={120}
+        height={120}
+        className="block h-[82px] w-[82px] rounded-md border border-slate-800 sm:h-[120px] sm:w-[120px]"
       />
-      <div className="mt-1.5 flex items-center justify-around text-[10px] text-slate-400">
+      <div className="mt-1 flex items-center justify-around text-[9px] text-slate-400 sm:mt-1.5 sm:text-[10px]">
         <span className="flex items-center gap-1">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-amber-400" />
           ক্লু

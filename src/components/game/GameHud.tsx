@@ -52,24 +52,28 @@ export function GameHud({
   return (
     <>
       {/* Top HUD Bar */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex flex-wrap items-start justify-between gap-3 p-3 sm:p-4">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex flex-wrap items-start justify-between gap-2 p-2 sm:gap-3 sm:p-4">
         {/* Top-Left Stage & Context Strip */}
-        <div className="pointer-events-auto max-w-full rounded-xl border border-slate-700/80 bg-[#121822]/92 px-4 py-2.5 shadow-lg">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+        <div className="pointer-events-auto max-w-full rounded-xl border border-slate-700/80 bg-[#121822]/92 px-2.5 py-1.5 shadow-lg sm:px-4 sm:py-2.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 sm:gap-2 sm:text-xs">
             <span className="font-mono font-semibold text-amber-400 tabular-nums">
-              ধাপ {runState.currentStage} / {MAX_STAGES}
+              ধাপ {runState.currentStage}/{MAX_STAGES}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="font-medium text-slate-200">{startNode.title}</span>
-            <span aria-hidden="true">·</span>
-            <span>{THEME_LABELS[startNode.theme]}</span>
+            <span className="max-w-[140px] truncate font-medium text-slate-200 sm:max-w-none">
+              {startNode.title}
+            </span>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <span className="hidden sm:inline">{THEME_LABELS[startNode.theme]}</span>
           </div>
 
-          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-300">
-            <span className="font-medium text-slate-100">{displayName}</span>
+          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-300 sm:mt-1 sm:gap-2 sm:text-xs">
+            <span className="max-w-[95px] truncate font-medium text-slate-100 sm:max-w-none">
+              {displayName}
+            </span>
             <span aria-hidden="true">·</span>
-            <span>{DOMAIN_LABELS_BN[runState.priorityDomain]}</span>
-            <span aria-hidden="true">·</span>
+            <span className="hidden md:inline">{DOMAIN_LABELS_BN[runState.priorityDomain]}</span>
+            <span className="hidden md:inline" aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">
               ক্লু {runState.viewedClueIndices.length}/{puzzle.clues.length}
             </span>
@@ -79,70 +83,74 @@ export function GameHud({
                 runState.gateUnlocked ? 'font-medium text-emerald-400' : 'text-amber-300'
               }
             >
-              {runState.gateUnlocked ? 'পোর্টাল উন্মুক্ত (Open)' : 'পোর্টাল বন্ধ (Locked)'}
+              {runState.gateUnlocked ? 'পোর্টাল উন্মুক্ত' : 'পোর্টাল বন্ধ'}
             </span>
           </div>
         </div>
 
         {/* Top-Right Compact Controls */}
-        <div className="pointer-events-auto flex flex-wrap items-center gap-2 shrink-0">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 shrink-0 sm:gap-2">
           <button
             type="button"
             onClick={onToggleViewMode}
-            className="flex h-9 items-center gap-1.5 rounded-lg border border-amber-500/45 bg-[#121822]/92 px-3 text-xs font-medium text-amber-200 shadow-lg transition-colors hover:border-amber-400 hover:text-white whitespace-nowrap shrink-0"
+            className="flex h-8 items-center gap-1 rounded-lg border border-amber-500/45 bg-[#121822]/92 px-2 text-[11px] font-medium text-amber-200 shadow-lg transition-colors hover:border-amber-400 hover:text-white whitespace-nowrap shrink-0 sm:h-9 sm:gap-1.5 sm:px-3 sm:text-xs"
             title="ক্যামেরা ভিউ বদলান [V]"
           >
             <Eye className="h-3.5 w-3.5" />
-            <span>
+            <span className="sm:hidden">{viewMode === 'pov' ? 'POV' : 'Chase'}</span>
+            <span className="hidden sm:inline">
               [V] {viewMode === 'pov' ? 'ফার্স্ট-পারসন POV' : 'ফলো ভিউ (Chase)'}
             </span>
           </button>
           <button
             type="button"
             onClick={onOpenControls}
-            className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#121822]/92 px-3 text-xs font-medium text-slate-200 shadow-lg transition-colors hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0"
+            className="flex h-8 items-center gap-1 rounded-lg border border-slate-700/80 bg-[#121822]/92 px-2 text-[11px] font-medium text-slate-200 shadow-lg transition-colors hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0 sm:h-9 sm:gap-1.5 sm:px-3 sm:text-xs"
+            aria-label="নিয়ন্ত্রণ (Controls)"
           >
             <HelpCircle className="h-3.5 w-3.5" />
-            <span>নিয়ন্ত্রণ (Controls)</span>
+            <span className="hidden md:inline">নিয়ন্ত্রণ (Controls)</span>
           </button>
           <button
             type="button"
             onClick={onReturnToMenu}
-            className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#121822]/92 px-3 text-xs font-medium text-slate-200 shadow-lg transition-colors hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0"
+            className="flex h-8 items-center gap-1 rounded-lg border border-slate-700/80 bg-[#121822]/92 px-2 text-[11px] font-medium text-slate-200 shadow-lg transition-colors hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0 sm:h-9 sm:gap-1.5 sm:px-3 sm:text-xs"
+            aria-label="মেনু (Setup)"
           >
             <Home className="h-3.5 w-3.5" />
-            <span>মেনু (Setup)</span>
+            <span className="hidden sm:inline">মেনু</span>
           </button>
           <button
             type="button"
             onClick={() => setConfirmReset(true)}
-            className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#121822]/92 px-3 text-xs font-medium text-rose-300 shadow-lg transition-colors hover:border-rose-500/60 hover:text-rose-200 whitespace-nowrap shrink-0"
+            className="flex h-8 items-center gap-1 rounded-lg border border-slate-700/80 bg-[#121822]/92 px-2 text-[11px] font-medium text-rose-300 shadow-lg transition-colors hover:border-rose-500/60 hover:text-rose-200 whitespace-nowrap shrink-0 sm:h-9 sm:gap-1.5 sm:px-3 sm:text-xs"
+            aria-label="রিসেট"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            <span>রিসেট</span>
+            <span className="hidden sm:inline">রিসেট</span>
           </button>
         </div>
       </header>
 
       {/* Auto-Appearing Clue Card when standing near a Clue Board */}
       {autoClue && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-24 z-20 flex justify-center px-4">
-          <div className="pointer-events-auto w-full max-w-lg rounded-xl border border-amber-400/65 bg-[#121822]/96 p-4 shadow-2xl">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 font-semibold text-amber-400">
-                <BookOpen className="h-4 w-4 shrink-0" />
+        <div className="pointer-events-none fixed inset-x-0 bottom-16 z-20 flex justify-center px-3 sm:bottom-24 sm:px-4">
+          <div className="pointer-events-auto w-full max-w-sm rounded-xl border border-amber-400/65 bg-[#121822]/96 p-3 shadow-2xl sm:max-w-lg sm:p-4">
+            <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+              <div className="flex items-center gap-1.5 font-semibold text-amber-400">
+                <BookOpen className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                 <span>{autoClue.label}</span>
               </div>
               <span className="flex items-center gap-1 text-emerald-400">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                <span>সংগৃহীত হয়েছে</span>
+                <span>সংগৃহীত</span>
               </span>
             </div>
-            <p className="mt-2 text-base leading-relaxed text-slate-100">
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-100 sm:mt-2 sm:text-base">
               {autoClue.text}
             </p>
-            <div className="mt-2.5 flex items-center justify-between text-xs text-slate-400">
-              <span>সরে গেলে কার্ডটি আপনা-আপনি বন্ধ হয়ে যাবে</span>
+            <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400 sm:mt-2.5 sm:text-xs">
+              <span className="truncate pr-2">সরে গেলে কার্ডটি বন্ধ হবে</span>
               <button
                 type="button"
                 onClick={onTriggerInteract}
@@ -157,14 +165,14 @@ export function GameHud({
 
       {/* Optional Re-open Gate Button only if player dismissed the auto popup while standing near the gate */}
       {!autoClue && nearbyTarget && nearbyTarget.kind === 'portal' && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-24 z-20 flex justify-center px-4">
+        <div className="pointer-events-none fixed inset-x-0 bottom-16 z-20 flex justify-center px-4 sm:bottom-24">
           <button
             type="button"
             onClick={onTriggerInteract}
-            className="pointer-events-auto rounded-lg border border-amber-400/70 bg-[#141b26]/95 px-5 py-2.5 text-sm font-medium text-slate-100 shadow-xl transition-colors hover:border-amber-300 hover:bg-[#1a2332]"
+            className="pointer-events-auto rounded-lg border border-amber-400/70 bg-[#141b26]/95 px-4 py-2 text-xs font-medium text-slate-100 shadow-xl transition-colors hover:border-amber-300 hover:bg-[#1a2332] sm:px-5 sm:py-2.5 sm:text-sm"
           >
             {nearbyTarget.unlocked
-              ? `পরবর্তী ধাপে (ধাপ ${runState.currentStage + 1}) প্রবেশ করুন`
+              ? `পরের ধাপে (ধাপ ${runState.currentStage + 1}) যান`
               : 'গেট পাজল ওপেন করুন'}
           </button>
         </div>

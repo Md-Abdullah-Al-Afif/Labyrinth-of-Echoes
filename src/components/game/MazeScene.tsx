@@ -33,6 +33,8 @@ export type CameraViewMode = 'chase' | 'pov';
 export interface TouchInputState {
   moveX: number;
   moveY: number;
+  lookX: number;
+  lookY: number;
   sprint: boolean;
 }
 
@@ -43,6 +45,7 @@ interface MazeSceneProps {
   viewedClueIndices: number[];
   gateUnlocked: boolean;
   isModalOpen: boolean;
+  isRotatedLandscape?: boolean;
   viewMode: CameraViewMode;
   touchInputRef: React.MutableRefObject<TouchInputState>;
   onNearbyChange: (target: NearbyTarget) => void;
@@ -562,6 +565,7 @@ function PlayerAndCameraController({
   character,
   gateUnlocked,
   isModalOpen,
+  isRotatedLandscape = false,
   viewMode,
   touchInputRef,
   onNearbyChange,
@@ -577,6 +581,7 @@ function PlayerAndCameraController({
   character: CharacterDefinition;
   gateUnlocked: boolean;
   isModalOpen: boolean;
+  isRotatedLandscape?: boolean;
   viewMode: CameraViewMode;
   touchInputRef: React.MutableRefObject<TouchInputState>;
   onNearbyChange: (target: NearbyTarget) => void;
@@ -718,10 +723,13 @@ function PlayerAndCameraController({
     };
     const onPointerMove = (e: PointerEvent) => {
       if (!dragRef.current.active || e.pointerId !== dragRef.current.pointerId) return;
-      const dx = e.clientX - dragRef.current.lastX;
-      const dy = e.clientY - dragRef.current.lastY;
+      const screenDx = e.clientX - dragRef.current.lastX;
+      const screenDy = e.clientY - dragRef.current.lastY;
       dragRef.current.lastX = e.clientX;
       dragRef.current.lastY = e.clientY;
+
+      const dx = isRotatedLandscape ? screenDy : screenDx;
+      const dy = isRotatedLandscape ? -screenDx : screenDy;
 
       // Turn character & camera view smoothly together
       posRef.current.yaw -= dx * 0.006;
@@ -756,7 +764,7 @@ function PlayerAndCameraController({
       window.removeEventListener('pointerup', onPointerUp);
       dom.removeEventListener('wheel', onWheel);
     };
-  }, [gl, isModalOpen]);
+  }, [gl, isModalOpen, isRotatedLandscape]);
 
   useFrame((state, rawDelta) => {
     const dt = Math.min(rawDelta, 0.05);
@@ -775,6 +783,14 @@ function PlayerAndCameraController({
 
       if (Math.abs(touch.moveY) > 0.08) forwardInput += touch.moveY;
       if (Math.abs(touch.moveX) > 0.08) turnInput -= touch.moveX;
+      if (Math.abs(touch.lookX) > 0.06) turnInput -= touch.lookX * 1.15;
+      if (Math.abs(touch.lookY) > 0.06) {
+        pitchRef.current = THREE.MathUtils.clamp(
+          pitchRef.current + touch.lookY * 1.45 * dt,
+          -0.18,
+          0.78
+        );
+      }
     }
 
     // Turning smoothly rotates both the character AND the camera view!
@@ -947,6 +963,7 @@ export function MazeScene({
   viewedClueIndices,
   gateUnlocked,
   isModalOpen,
+  isRotatedLandscape = false,
   viewMode,
   touchInputRef,
   onNearbyChange,
@@ -985,6 +1002,7 @@ export function MazeScene({
       <Canvas
         shadows={!isSoftwareWebGL}
         dpr={isSoftwareWebGL ? 1 : [1, 2]}
+        resize={{ offsetSize: true }}
         camera={{ position: [0, 3, -5], fov: 55, near: 0.15, far: 220 }}
         gl={{
           antialias: !isSoftwareWebGL,
@@ -1045,6 +1063,7 @@ export function MazeScene({
           character={character}
           gateUnlocked={gateUnlocked}
           isModalOpen={isModalOpen}
+          isRotatedLandscape={isRotatedLandscape}
           viewMode={viewMode}
           touchInputRef={touchInputRef}
           onNearbyChange={onNearbyChange}

@@ -51,10 +51,36 @@ export default function App() {
   // Prevent immediate re-open of portal modal if user explicitly closed it while standing at the gate
   const dismissedPortalRef = useRef(false);
 
-  // Touch controls (auto-enabled on coarse pointer devices, manually toggleable)
+  const [viewport, setViewport] = useState<{ width: number; height: number }>(() => {
+    if (typeof window === 'undefined') return { width: 1280, height: 720 };
+    return { width: window.innerWidth, height: window.innerHeight };
+  });
+
+  useEffect(() => {
+    const syncViewport = () => {
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+    };
+    window.addEventListener('resize', syncViewport);
+    window.addEventListener('orientationchange', syncViewport);
+    return () => {
+      window.removeEventListener('resize', syncViewport);
+      window.removeEventListener('orientationchange', syncViewport);
+    };
+  }, []);
+
+  const isMobileViewport = useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    const hasTouch = (navigator.maxTouchPoints ?? 0) > 0;
+    return coarse || hasTouch || Math.min(viewport.width, viewport.height) < 640;
+  }, [viewport.width, viewport.height]);
+
+  // Touch controls (auto-enabled on touch/mobile devices, manually toggleable)
   const [touchEnabled, setTouchEnabled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    const hasTouch = (navigator.maxTouchPoints ?? 0) > 0;
+    return coarse || hasTouch || window.innerWidth < 850;
   });
   const [jumpNonce, setJumpNonce] = useState(0);
   const [interactNonce, setInteractNonce] = useState(0);
@@ -62,9 +88,33 @@ export default function App() {
   const touchInputRef = useRef<TouchInputState>({
     moveX: 0,
     moveY: 0,
+    lookX: 0,
+    lookY: 0,
     sprint: false,
   });
   const playerPosRef = useRef({ x: 0, z: 0, yaw: 0 });
+
+  const isRotatedLandscape =
+    screen === 'play' && isMobileViewport && viewport.height > viewport.width;
+
+  // Try native landscape orientation lock on mobile during gameplay, unlock when returning to menu
+  useEffect(() => {
+    const orientationApi = window.screen?.orientation as
+      | (ScreenOrientation & { lock?: (orientation: string) => Promise<void>; unlock?: () => void })
+      | undefined;
+
+    if (!orientationApi) return;
+
+    if (screen === 'play' && isMobileViewport) {
+      orientationApi.lock?.('landscape')?.catch(() => {});
+    } else {
+      try {
+        orientationApi.unlock?.();
+      } catch {
+        // Ignore browsers that disallow unlock
+      }
+    }
+  }, [screen, isMobileViewport]);
 
   // Derive active stage entities
   const currentCharacter = useMemo(
@@ -271,8 +321,23 @@ export default function App() {
         : 'গেট খুলুন'
       : 'পরীক্ষা';
 
+  const mainStyle: React.CSSProperties | undefined = isRotatedLandscape
+    ? {
+        position: 'fixed',
+        top: '50%',
+        left: '50%',
+        width: `${viewport.height}px`,
+        height: `${viewport.width}px`,
+        transform: 'translate(-50%, -50%) rotate(90deg)',
+        transformOrigin: 'center center',
+      }
+    : undefined;
+
   return (
-    <main className="relative h-full w-full overflow-hidden bg-[#0e131a]">
+    <main
+      style={mainStyle}
+      className="relative h-full w-full overflow-hidden bg-[#0e131a]"
+    >
       {/* 3D World Viewport */}
       <MazeScene
         maze={currentMaze}
@@ -281,6 +346,7 @@ export default function App() {
         viewedClueIndices={activeRun.viewedClueIndices}
         gateUnlocked={activeRun.gateUnlocked}
         isModalOpen={isAnyModalOpen}
+        isRotatedLandscape={isRotatedLandscape}
         viewMode={viewMode}
         touchInputRef={touchInputRef}
         onNearbyChange={setNearbyTarget}
@@ -322,18 +388,18 @@ export default function App() {
 
       {/* Brief Stage Arrival Toast */}
       {arrivalNoticeVisible && !isAnyModalOpen && !autoClue && (
-        <div className="pointer-events-none fixed inset-x-0 top-24 z-20 flex justify-center px-4">
-          <div className="max-w-md rounded-xl border border-slate-700/80 bg-[#121822]/94 px-5 py-3 text-center shadow-xl">
-            <p className="text-xs text-amber-400">
+        <div className="pointer-events-none fixed inset-x-0 top-14 z-20 flex justify-center px-4 sm:top-24">
+          <div className="max-w-xs rounded-xl border border-slate-700/80 bg-[#121822]/94 px-3.5 py-2 text-center shadow-xl sm:max-w-md sm:px-5 sm:py-3">
+            <p className="text-[11px] text-amber-400 sm:text-xs">
               {activeRun.lastLinkTag
                 ? `সংযুক্ত সূত্র: ${LINK_TAG_LABELS_BN[activeRun.lastLinkTag]} · `
                 : ''}
               {difficultyMeta.phaseLabel}
             </p>
-            <p className="mt-0.5 font-display text-base font-semibold text-slate-100">
+            <p className="mt-0.5 font-display text-sm font-semibold text-slate-100 sm:text-base">
               {currentStartNode.title}
             </p>
-            <p className="mt-0.5 text-xs text-slate-300">
+            <p className="mt-0.5 text-[11px] text-slate-300 sm:text-xs">
               {currentStartNode.arrivalNote}
             </p>
           </div>
@@ -344,6 +410,7 @@ export default function App() {
       {touchEnabled && !isAnyModalOpen && (
         <TouchControls
           touchInputRef={touchInputRef}
+          isRotatedLandscape={isRotatedLandscape}
           canInteract={nearbyTarget !== null}
           interactLabel={touchInteractLabel}
           onJump={() => setJumpNonce((n) => n + 1)}

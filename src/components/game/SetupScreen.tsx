@@ -68,36 +68,36 @@ export function SetupScreen({
   return (
     <div className="flex h-full w-full flex-col overflow-y-auto bg-[#0e131a] lg:flex-row lg:overflow-hidden custom-scroll">
       {/* Left: Scenic 3D Avatar Turntable Showcase */}
-      <section className="relative h-[390px] w-full shrink-0 border-b border-slate-800 bg-[#1a2838] lg:h-full lg:w-[44%] lg:border-b-0 lg:border-r">
+      <section className="relative h-[250px] w-full shrink-0 border-b border-slate-800 bg-[#1a2838] sm:h-[340px] lg:h-full lg:w-[44%] lg:border-b-0 lg:border-r">
         <CharacterPreview character={selectedCharacter} />
 
         {/* Overlay (Bottom-Left of 3D Stage) */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0f17]/95 via-[#0b0f17]/65 to-transparent p-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0f17]/95 via-[#0b0f17]/65 to-transparent p-4 sm:p-6">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-300 sm:text-xs">
             <span>
               {selectedCharacter.gender === 'female' ? 'নারী · Female' : 'পুরুষ · Male'}
             </span>
             <span aria-hidden="true">·</span>
             <span>ঘুরিয়ে দেখতে ড্র্যাগ করুন (Drag to rotate)</span>
           </div>
-          <h2 className="mt-1 font-display text-2xl font-bold text-white">
+          <h2 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
             {previewLabel}
           </h2>
         </div>
       </section>
 
       {/* Right: Expedition Setup Controls */}
-      <section className="flex-1 overflow-y-auto p-6 sm:p-8 lg:p-10 custom-scroll">
-        <div className="mx-auto max-w-2xl space-y-6">
+      <section className="flex-1 p-4 sm:p-8 lg:overflow-y-auto lg:p-10 custom-scroll">
+        <div className="mx-auto max-w-2xl space-y-5 sm:space-y-6">
           {/* Brand Title */}
           <div>
-            <p className="text-xs font-medium text-amber-400">
+            <p className="text-[11px] font-medium text-amber-400 sm:text-xs">
               ১০০ ধাপের ৩ডি প্রকৃতি ও ধাঁধা অভিযান · 100-Stage 3D Adventure
             </p>
-            <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-100 sm:text-4xl">
+            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-100 sm:text-4xl">
               মায়া-গোলকধাঁধা · Labyrinth of Echoes
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
+            <p className="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
               উন্মুক্ত আকাশ, অরণ্য ও প্রাচীন স্থাপত্যের ভেতর দিয়ে পথ খুঁজুন, ক্লু বোর্ডের সামনে গিয়ে সূত্র দেখুন এবং গেটে পৌঁছে ধাঁধা সমাধান করে পরের ধাপে প্রবেশ করুন।
             </p>
           </div>
@@ -318,14 +318,19 @@ export function SetupScreen({
           </div>
 
           {/* Primary Action */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5">
+          <div className="flex flex-col-reverse gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-xs text-slate-400">
-              <span>W/S: সামনে-পেছনে · A/D: দিক ঘোরানো · V: POV বদল</span>
+              <span className="hidden sm:inline">
+                W/S: সামনে-পেছনে · A/D: দিক ঘোরানো · V: POV বদল
+              </span>
+              <span className="sm:hidden">
+                মোবাইলে খেলা শুরু হলে ল্যান্ডস্কেপ মোড ও ডুয়াল স্ক্রলার চালু হবে
+              </span>
             </div>
             <button
               type="button"
               onClick={handleBegin}
-              className="rounded-lg bg-amber-500 px-6 py-3 font-display text-sm font-bold text-slate-950 shadow-lg transition-colors hover:bg-amber-400 whitespace-nowrap shrink-0"
+              className="w-full rounded-lg bg-amber-500 px-6 py-3 font-display text-sm font-bold text-slate-950 shadow-lg transition-colors hover:bg-amber-400 whitespace-nowrap sm:w-auto sm:shrink-0"
             >
               {savedRun
                 ? 'নতুন অভিযান শুরু করুন (New Run)'

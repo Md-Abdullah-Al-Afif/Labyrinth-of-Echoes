@@ -29,7 +29,7 @@ export function ClueModal({
       aria-modal="true"
       aria-labelledby="clue-modal-title"
     >
-      <div className="w-full max-w-lg rounded-xl border border-slate-700 bg-[#121822] p-6 shadow-2xl">
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-slate-700 bg-[#121822] p-5 shadow-2xl sm:p-6 custom-scroll">
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">

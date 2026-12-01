@@ -20,7 +20,7 @@ export function RunCompleteModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-md rounded-xl border border-emerald-500/40 bg-[#121822] p-7 text-center shadow-2xl">
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-emerald-500/40 bg-[#121822] p-6 text-center shadow-2xl sm:p-7 custom-scroll">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-300">
           <Award className="h-6 w-6" />
         </div>

@@ -18,11 +18,11 @@ export function MusicHud() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-3 z-20 flex justify-center px-3">
-      <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2.5 rounded-xl border border-slate-700/80 bg-[#121822]/92 px-3.5 py-2 shadow-xl">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
+    <div className="pointer-events-none fixed inset-x-0 bottom-2 z-20 flex justify-center px-2 sm:bottom-3 sm:px-3">
+      <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#121822]/92 px-2 py-1.5 shadow-xl sm:gap-2.5 sm:px-3.5 sm:py-2">
+        <div className="hidden items-center gap-1.5 text-xs font-medium text-slate-300 md:flex">
           <Music className="h-3.5 w-3.5 text-amber-400" />
-          <span className="hidden sm:inline">Music</span>
+          <span>Music</span>
         </div>
 
         {/* Simple Track 1 - 4 Selector */}
@@ -37,13 +37,14 @@ export function MusicHud() {
                   soundEngine.setTrack(idx);
                   if (!audioState.isPlaying) soundEngine.play();
                 }}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap sm:px-2.5 sm:text-xs ${
                   active
                     ? 'bg-amber-500 text-slate-950'
                     : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'
                 }`}
               >
-                Track {idx + 1}
+                <span className="sm:hidden">T{idx + 1}</span>
+                <span className="hidden sm:inline">Track {idx + 1}</span>
               </button>
             );
           })}
@@ -53,18 +54,18 @@ export function MusicHud() {
         <button
           type="button"
           onClick={() => soundEngine.togglePlay()}
-          className="flex h-7 items-center gap-1 rounded-md border border-slate-600 bg-slate-800 px-2.5 text-xs font-semibold text-slate-100 transition-colors hover:bg-slate-700 whitespace-nowrap"
+          className="flex h-7 items-center gap-1 rounded-md border border-slate-600 bg-slate-800 px-2 text-[11px] font-semibold text-slate-100 transition-colors hover:bg-slate-700 whitespace-nowrap sm:px-2.5 sm:text-xs"
           aria-label={audioState.isPlaying ? 'সংগীত থামান' : 'সংগীত চালান'}
         >
           {audioState.isPlaying ? (
             <>
               <Pause className="h-3 w-3 fill-current text-amber-400" />
-              <span>বিরতি</span>
+              <span className="hidden sm:inline">বিরতি</span>
             </>
           ) : (
             <>
               <Play className="h-3 w-3 fill-current text-amber-400" />
-              <span>বাজান</span>
+              <span className="hidden sm:inline">বাজান</span>
             </>
           )}
         </button>
@@ -94,7 +95,7 @@ export function MusicHud() {
               soundEngine.setVolume(val);
             }}
             aria-label="ভলিউম"
-            className="h-1.5 w-16 cursor-pointer accent-amber-500"
+            className="hidden h-1.5 w-16 cursor-pointer accent-amber-500 md:block"
           />
         </div>
       </div>
